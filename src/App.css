@@ -1,0 +1,176 @@
+:root {
+  --bg: #0f172a;
+  --card: #0b1220;
+  --flash: #00ffff;
+  --selected: #facc15;
+  --correct: #10b981;
+  --wrong: #ef4444;
+  --text: #e6eef6;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.app {
+  text-align: center;
+  width: 90%;
+  max-width: 700px; /* increased max width */
+  position: relative;
+}
+
+.game-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 15px rgba(255,255,255,0.2);
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  background: var(--card);
+  padding: 10px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+.stat {
+  font-weight: 600;
+}
+
+/* THEME TOGGLE MOVED SLIGHTLY TO RIGHT */
+.theme-icon {
+  position: absolute;
+  top: 15px;
+  left: 500px; /* moved right */
+  background: var(--card);
+  border-radius: 50%;
+  padding: 10px;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(255,255,255,0.1);
+  transition: all 0.3s ease;
+}
+
+.theme-icon:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 18px rgba(255,255,255,0.3);
+}
+
+/* CARD BOX MADE BIGGER */
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 30px 25px; /* increased padding */
+  width: 100%;
+  max-width: 700px; /* increased width */
+  box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+}
+
+.grid-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 60px);
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #222;
+  background: #fff;
+  color: #fff; /* changed from #222 to white */
+  border-radius: 10px;
+  font-weight: 600;
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+
+.cell:active {
+  transform: scale(0.95);
+}
+
+.flash-on {
+  background: var(--flash);
+  box-shadow: 0 0 25px var(--flash), 0 0 60px var(--flash);
+  color: #000;
+}
+
+.selected {
+  outline: 3px solid var(--selected);
+}
+
+.feedback-correct {
+  background: var(--correct);
+  box-shadow: 0 0 15px var(--correct);
+}
+
+.feedback-wrong {
+  background: var(--wrong);
+  box-shadow: 0 0 15px var(--wrong);
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.btn {
+  background: var(--selected);
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+.hint {
+  margin-top: 10px;
+  font-style: italic;
+  color: var(--flash);
+}
+
+.message {
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+/* OPTIONAL: Level title & description styling */
+.level-title {
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-top: 10px;
+}
+
+.level-desc {
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  color: var(--text);
+}

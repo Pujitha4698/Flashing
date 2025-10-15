@@ -1,0 +1,117 @@
+:root {
+  --bg-light: #f0f0f0;
+  --bg-dark: #1e1e2f;
+  --card-light: #ffffff;
+  --card-dark: #2d2d44;
+  --accent: #00ffff;
+  --correct: #00c853;
+  --incorrect: #e53935;
+  --selected: #ff9800;
+  --text-light: #12122b;
+  --text-dark: #ffffff;
+  --muted-light: #666666;
+  --muted-dark: #aaa;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  text-align: center;
+  padding: 30px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+h1 {
+  font-size: 24px;
+  margin-bottom: 15px;
+  color: var(--accent);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  justify-content: center;
+  margin: 20px auto;
+}
+
+.cell {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  background-color: #3c3c5c;
+  transition: background-color 0.3s, transform 0.2s;
+  cursor: pointer;
+}
+
+.cell:hover {
+  transform: scale(1.08);
+}
+
+.cell.flash {
+  background-color: var(--accent);
+}
+
+.cell.selected {
+  background-color: var(--selected);
+}
+
+.cell.correct {
+  background-color: var(--correct);
+}
+
+.cell.incorrect {
+  background-color: var(--incorrect);
+}
+
+.btn {
+  margin-top: 15px;
+  background-color: var(--accent);
+  color: var(--text-dark);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+.btn:hover {
+  background-color: #03e9f4;
+}
+
+.hint {
+  background-color: #3c3c5c;
+  color: white;
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+
+.level {
+  font-weight: bold;
+  margin-top: 10px;
+  color: #9fa8da;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: var(--accent);
+  color: var(--text-dark);
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
